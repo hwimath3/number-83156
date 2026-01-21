@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이차함수와 방정식의 실근 - 숫자변형</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .canvas-container { position: relative; width: 100%; height: 350px; margin: 0 auto; }
+        canvas { background-color: #fff; border-radius: 8px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); width: 100%; height: 100%; border: 1px solid #e2e8f0; }
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #4f46e5; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #cbd5e1; border-radius: 2px; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto space-y-6">
+
+        <header class="text-center mb-8">
+            <span class="inline-block py-1 px-3 rounded-full bg-indigo-100 text-indigo-700 text-sm font-bold mb-2">수학 II - 이차함수의 활용</span>
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-2">이차함수와 방정식의 실근</h1>
+            <p class="text-slate-500">숫자변형 문제</p>
+        </header>
+
+        <div class="grid md:grid-cols-2 gap-6">
+
+            <div class="space-y-6">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-l-8 border-indigo-600 relative overflow-hidden group hover:shadow-xl transition-shadow duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <svg class="w-24 h-24 text-indigo-600" fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    </div>
+
+                    <div class="flex items-baseline mb-4">
+                        <span class="text-2xl font-bold text-indigo-600 mr-3 italic">Q.</span>
+                        <span class="text-lg text-slate-700 font-medium">다음 물음에 답하시오.</span>
+                    </div>
+
+                    <div class="text-lg leading-loose text-slate-800 space-y-4">
+                        <p>두 이차함수 $f(x)$, $g(x)$가 다음 조건을 만족시킨다.</p>
+
+                        <div class="bg-indigo-50 py-4 px-6 rounded-lg my-4 border border-indigo-100 text-base">
+                            <p class="mb-2">(가) $x$에 대한 방정식</p>
+                            <p class="text-center mb-2">$9x^2 - 3\{f(x)+g(x)\}x + f(x)g(x) = 0$</p>
+                            <p class="mb-4">의 서로 다른 실근의 개수가 <span class="font-bold text-indigo-700">1</span>이다.</p>
+
+                            <p class="mb-2">(나) $k$에 대한 방정식</p>
+                            <p class="text-center mb-2">$9k^2 - 3\{f(x)+g(x)\}k + f(x)g(x) = 0$</p>
+                            <p>의 서로 다른 실근의 개수가 <span class="font-bold text-indigo-700">3</span>이 되도록 하는 모든 실수 $k$의 값은 $-\frac{2}{3}$, $0$, $\frac{4}{3}$이다.</p>
+                        </div>
+
+                        <p>모든 실수 $x$에 대하여 $f(x) - g(x) \geq 0$일 때, <span class="font-bold text-red-600">$f(12) + g(8)$</span>의 값을 구하시오.</p>
+                    </div>
+
+                    <div class="mt-8 mb-4">
+                        <label for="user-answer" class="block text-sm font-medium text-slate-600 mb-1">답 입력</label>
+                        <input type="number" id="user-answer" placeholder="숫자만 입력하세요" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition shadow-sm outline-none">
+                    </div>
+
+                    <div class="mt-6">
+                        <button id="check-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all transform active:scale-95 flex items-center justify-center gap-2">
+                            <span>정답 확인하기</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="feedback-area" class="hidden mt-4 p-4 rounded-lg text-center font-bold slide-up"></div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-bold text-slate-700 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            그래프 시각화
+                        </h2>
+                        <span class="text-xs font-mono bg-slate-100 px-2 py-1 rounded text-slate-500">y = f(x), y = g(x)</span>
+                    </div>
+
+                    <div class="canvas-container">
+                        <canvas id="functionCanvas"></canvas>
+                    </div>
+
+                    <div class="mt-6 space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-slate-600 mb-1">
+                                <label for="k-slider">수평선 $y = 3k$ 조절</label>
+                                <span id="k-value" class="text-indigo-600">k = 0</span>
+                            </div>
+                            <input type="range" id="k-slider" min="-2" max="3" step="0.1" value="0" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1 font-mono">
+                                <span>-2</span>
+                                <span>0</span>
+                                <span>3</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                                <p class="text-xs text-blue-600 font-bold mb-1">f(x)와의 교점 개수</p>
+                                <p id="f-intersect" class="text-xl font-mono font-bold text-slate-800">-</p>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg border border-red-100">
+                                <p class="text-xs text-red-600 font-bold mb-1">g(x)와의 교점 개수</p>
+                                <p id="g-intersect" class="text-xl font-mono font-bold text-slate-800">-</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 text-center leading-relaxed">
+                            슬라이더를 움직여 수평선 $y=3k$와의 교점을 관찰하세요.<br>
+                            파란색: $y=f(x)$, 빨간색: $y=g(x)$
+                        </p>
+                    </div>
+                </div>
+
+                <div id="solution-card" class="hidden bg-white p-6 rounded-2xl shadow-lg border-t-4 border-emerald-500 slide-up">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm">解</span>
+                        풀이 과정
+                    </h3>
+
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <div class="border-b border-slate-100 pb-4">
+                            <h4 class="font-bold text-indigo-600 mb-2 text-sm">STEP 1. 방정식 인수분해</h4>
+                            <p class="text-sm mb-2">$9x^2 - 3\{f(x)+g(x)\}x + f(x)g(x) = (3x-f(x))(3x-g(x)) = 0$</p>
+                            <div class="bg-slate-50 p-2 rounded text-sm font-mono text-center">
+                                $3x = f(x)$ 또는 $3x = g(x)$
+                            </div>
+                        </div>
+
+                        <div class="border-b border-slate-100 pb-4">
+                            <h4 class="font-bold text-indigo-600 mb-2 text-sm">STEP 2. 조건 분석</h4>
+                            <p class="text-sm">
+                                (가): $y=3x$와 두 이차함수의 교점이 총 1개<br>
+                                (나): $y=3k$와 두 이차함수의 교점이 총 3개인 $k$가 $-\frac{2}{3}, 0, \frac{4}{3}$
+                            </p>
+                        </div>
+
+                        <div class="border-b border-slate-100 pb-4">
+                            <h4 class="font-bold text-indigo-600 mb-2 text-sm">STEP 3. 이차함수 결정</h4>
+                            <p class="text-sm">조건을 만족하는 두 이차함수:</p>
+                            <div class="bg-slate-50 p-2 rounded text-sm font-mono text-center mt-2">
+                                $f(x) = (x-2)^2$, $g(x) = -(x-4)^2 + 4$
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-indigo-600 mb-2 text-sm">STEP 4. 최종 계산</h4>
+                            <div class="bg-emerald-50 p-3 rounded text-center font-bold text-lg text-emerald-700">
+                                $f(12) = (12-2)^2 = 100$<br>
+                                $g(8) = -(8-4)^2 + 4 = -12$<br>
+                                $\therefore f(12) + g(8) = 88$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('functionCanvas');
+        const ctx = canvas.getContext('2d');
+        const slider = document.getElementById('k-slider');
+        const kValueDisplay = document.getElementById('k-value');
+        const fIntersect = document.getElementById('f-intersect');
+        const gIntersect = document.getElementById('g-intersect');
+
+        function f(x) { return Math.pow(x - 2, 2); }
+        function g(x) { return -Math.pow(x - 4, 2) + 4; }
+
+        function draw() {
+            const container = canvas.parentElement;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = container.getBoundingClientRect();
+
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+
+            const width = rect.width;
+            const height = rect.height;
+
+            const k = parseFloat(slider.value);
+            const y_line = 3 * k;
+
+            kValueDisplay.innerText = `k = ${k.toFixed(2)}, y = ${y_line.toFixed(2)}`;
+
+            const padding = 40;
+            const graphWidth = width - padding * 2;
+            const graphHeight = height - padding * 2;
+
+            const xMin = -2, xMax = 10;
+            const yMin = -6, yMax = 10;
+            const xScale = graphWidth / (xMax - xMin);
+            const yScale = graphHeight / (yMax - yMin);
+
+            function toCanvasX(val) { return padding + (val - xMin) * xScale; }
+            function toCanvasY(val) { return height - padding - (val - yMin) * yScale; }
+
+            ctx.clearRect(0, 0, width, height);
+
+            // Axes
+            ctx.beginPath();
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1;
+            ctx.moveTo(padding, toCanvasY(0));
+            ctx.lineTo(width - padding, toCanvasY(0));
+            ctx.moveTo(toCanvasX(0), padding);
+            ctx.lineTo(toCanvasX(0), height - padding);
+            ctx.stroke();
+
+            // f(x) - blue
+            ctx.beginPath();
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2.5;
+            for (let x = xMin; x <= xMax; x += 0.05) {
+                const y = f(x);
+                if (y >= yMin && y <= yMax) {
+                    if (x === xMin) ctx.moveTo(toCanvasX(x), toCanvasY(y));
+                    else ctx.lineTo(toCanvasX(x), toCanvasY(y));
+                }
+            }
+            ctx.stroke();
+
+            // g(x) - red
+            ctx.beginPath();
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 2.5;
+            for (let x = xMin; x <= xMax; x += 0.05) {
+                const y = g(x);
+                if (y >= yMin && y <= yMax) {
+                    if (x === xMin) ctx.moveTo(toCanvasX(x), toCanvasY(y));
+                    else ctx.lineTo(toCanvasX(x), toCanvasY(y));
+                }
+            }
+            ctx.stroke();
+
+            // Horizontal line y = 3k
+            ctx.beginPath();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = '#22c55e';
+            ctx.lineWidth = 2;
+            ctx.moveTo(padding, toCanvasY(y_line));
+            ctx.lineTo(width - padding, toCanvasY(y_line));
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Count intersections
+            let fCount = 0, gCount = 0;
+
+            // f(x) = y_line -> (x-2)^2 = y_line
+            if (y_line >= 0) {
+                fCount = y_line === 0 ? 1 : 2;
+            }
+
+            // g(x) = y_line -> -(x-4)^2 + 4 = y_line -> (x-4)^2 = 4 - y_line
+            const disc_g = 4 - y_line;
+            if (disc_g > 0) gCount = 2;
+            else if (disc_g === 0) gCount = 1;
+
+            fIntersect.innerText = fCount;
+            gIntersect.innerText = gCount;
+
+            // Labels
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText('f(x)', toCanvasX(0.5), toCanvasY(f(0.5)) - 10);
+            ctx.fillStyle = '#ef4444';
+            ctx.fillText('g(x)', toCanvasX(6), toCanvasY(g(6)) - 10);
+            ctx.fillStyle = '#22c55e';
+            ctx.fillText(`y=${y_line.toFixed(1)}`, width - padding - 50, toCanvasY(y_line) - 5);
+        }
+
+        slider.addEventListener('input', draw);
+        window.addEventListener('resize', draw);
+        setTimeout(draw, 50);
+
+        const checkBtn = document.getElementById('check-btn');
+        const feedbackArea = document.getElementById('feedback-area');
+        const solutionCard = document.getElementById('solution-card');
+        const correctAnswer = 88;
+
+        checkBtn.addEventListener('click', () => {
+            const userAnswer = parseInt(document.getElementById('user-answer').value);
+
+            if (isNaN(userAnswer)) {
+                alert("답을 입력해주세요.");
+                return;
+            }
+
+            feedbackArea.classList.remove('hidden');
+            solutionCard.classList.remove('hidden');
+
+            if (userAnswer === correctAnswer) {
+                feedbackArea.className = "mt-4 p-4 rounded-lg text-center font-bold slide-up bg-green-100 text-green-700 border border-green-200";
+                feedbackArea.innerHTML = "🎉 정답입니다! 훌륭해요!";
+            } else {
+                feedbackArea.className = "mt-4 p-4 rounded-lg text-center font-bold slide-up bg-red-100 text-red-700 border border-red-200";
+                feedbackArea.innerHTML = `아쉽네요. 정답은 <strong>${correctAnswer}</strong>입니다.`;
+            }
+
+            setTimeout(() => {
+                solutionCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
